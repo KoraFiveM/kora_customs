@@ -739,12 +739,6 @@ local function stopPartCamera()
     if DoesCamExist(cam) then DestroyCam(cam, false) end
 end
 
-AddEventHandler('onClientResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() then return end
-    stopPartCamera()
-    clearScreenEffects()
-end)
-
 local function bonePoint(vehicle, bone, fallback)
     if bone and type(GetEntityBoneIndexByName) == 'function' then
         local index = GetEntityBoneIndexByName(vehicle, bone)
@@ -1359,6 +1353,7 @@ AddEventHandler('onClientResourceStop', function(resource)
         pcall(restore)
         stopCamera()
         stopPartCamera()
+        clearScreenEffects()
     end
 end)
 
