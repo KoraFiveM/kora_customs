@@ -26,8 +26,8 @@ per-plate lock around both operations so two checkout requests cannot race.
 ## Tests
 
 Pure validation, pricing, diff, and merge behavior lives in
-`shared/catalog.lua` and is exercised by `test/catalog.lua`. Run
-`test/run.sh` after changing the cosmetic contract or prices.
+`shared/catalog.lua` and is exercised by `.workspace/test/catalog.lua`. Run
+`.workspace/test/run.sh` after changing the cosmetic contract or prices.
 
 ## Documentation
 
@@ -41,7 +41,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

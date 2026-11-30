@@ -20,19 +20,19 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/camera.lua",
-      "test/catalog.lua",
-      "test/hornconfig.lua",
-      "test/pauseconfig.lua",
-      "test/previewguard.lua",
-      "test/selfrepair.lua",
-      "test/server.lua"
+      ".workspace/test/camera.lua",
+      ".workspace/test/catalog.lua",
+      ".workspace/test/hornconfig.lua",
+      ".workspace/test/pauseconfig.lua",
+      ".workspace/test/previewguard.lua",
+      ".workspace/test/selfrepair.lua",
+      ".workspace/test/server.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",

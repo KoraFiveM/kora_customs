@@ -190,7 +190,7 @@ distance and routing-bucket policy.
 ## Test
 
 ```sh
-./test/run.sh
+./.workspace/test/run.sh
 ```
 
 Full documentation: see [docs/](docs/index.md).
