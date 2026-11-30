@@ -9,11 +9,15 @@
 
 # kora_customs
 
-Public, self-service cosmetic vehicle customisation for the qbcore2 stack.
+Public, self-service cosmetic vehicle customisation for the Kora framework.
 It is intentionally separate from `kora_mechanic`: no work orders, employee
 job, servicing, or performance upgrades are included. The only repair is the
 optional paid self-service fallback for when no mechanic is on duty
 (`Config.selfRepair`, below).
+
+## Requirements
+
+`kora_lib`, `kora_core`, `kora_target` (and `kora_sql`). Start them first, then `ensure kora_customs`; the Kora installer and txAdmin recipe do this for you.
 
 ## Features
 
@@ -25,8 +29,6 @@ optional paid self-service fallback for when no mechanic is on duty
   routing-bucket, field allow-list, and price validation.
 - Cosmetic persistence through `kora_core:saveVehicleProperties`; the resource
   never writes `player_vehicles` directly.
-- `provide 'qb-customs'` for dependency compatibility. A real `qb-customs`
-  resource must not run alongside this one.
 
 Configure locations and prices in `config.lua`. Players target a shop while
 sitting in the driver seat of an owned vehicle. Side-scroll menu values to
@@ -202,3 +204,11 @@ Full documentation: see [docs/](docs/index.md).
 ## Configuration
 
 Settings live in `shared/config.lua`. Debug output is off by default.
+
+## Compatibility
+
+`kora_customs` `provide`s `qb-customs` so resources that declare the retired dependency start. A real `qb-customs` must not run alongside it, and its unsafe purchase events are deliberately not reproduced.
+
+## Licence
+
+GPL-3.0, see [LICENSE](LICENSE).
