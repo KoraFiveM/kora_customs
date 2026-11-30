@@ -47,7 +47,7 @@ Everything location- and money-related lives in `config.lua`.
 
 - Check the console for a missing `kora_lib`, `kora_core` or `kora_target` dependency.
 - If the shop opens with no vehicle selected, you were not recognised as sitting in the driver seat of a usable vehicle — `exports.kora_customs:open` and the target option both refuse this.
-- Run `test/run.sh` after changing the cosmetic field rules or prices (`shared/catalog.lua`, exercised by `test/catalog.lua`).
+- Run `.workspace/test/run.sh` after changing the cosmetic field rules or prices (`shared/catalog.lua`, exercised by `.workspace/test/catalog.lua`).
 
 ## Dependencies at a glance
 

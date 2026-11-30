@@ -7,10 +7,10 @@ sidebar_position: 11
 
 ## Tests
 
-Pure logic lives in `shared/` and is covered offline by plain Lua scripts in `test/`. Run them all with:
+Pure logic lives in `shared/` and is covered offline by plain Lua scripts in `.workspace/test/`. Run them all with:
 
 ```sh
-./test/run.sh
+./.workspace/test/run.sh
 ```
 
 It runs `catalog.lua`, `camera.lua`, `hornconfig.lua`, `pauseconfig.lua`, `previewguard.lua`, `server.lua` and `selfrepair.lua`. Run it after changing the cosmetic contract, prices, camera or repair logic.
