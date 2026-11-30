@@ -1353,6 +1353,7 @@ AddEventHandler('onClientResourceStop', function(resource)
         pcall(restore)
         stopCamera()
         stopPartCamera()
+        clearScreenEffects()
     end
 end)
 
