@@ -1,11 +1,10 @@
 fx_version 'cerulean'
 game 'gta5'
-dependency 'kora_lib'
 lua54 'yes'
 
 name 'kora_customs'
 author 'Kora'
-version '0.2.2'
+version '1.0.0'
 description 'Public self-service cosmetic vehicle customisation'
 
 -- Satisfies resources which only declare the retired qb-customs dependency.
