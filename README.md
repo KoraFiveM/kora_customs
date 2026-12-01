@@ -193,7 +193,7 @@ distance and routing-bucket policy.
 ./.workspace/test/run.sh
 ```
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [docs/](.workspace/docs/index.md).
 
 ## Install
 
