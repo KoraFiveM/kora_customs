@@ -35,4 +35,4 @@ Access has no job check. Access is decided by being at a shop, sitting in the dr
 - [Database](./database.md) - how vehicle data is read and written.
 - [UI](./ui.md) - the shop panel, tabs, camera, preview rules.
 - [Troubleshooting](./troubleshooting.md) - common problems and their causes.
-- [Development](./development.md) - tests, kora_qa features, FFT hooks.
+- [Development](./development.md) - tests, FFT hooks.

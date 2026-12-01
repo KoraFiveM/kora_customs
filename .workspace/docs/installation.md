@@ -61,7 +61,7 @@ Declared in `fxmanifest.lua`:
 
 `server_scripts` also loads `@kora_sql/init.lua`, but `kora_sql` is not in the `dependencies` list and the server code does not query SQL itself.
 
-Related resources (not required): `kora_garages` and `kora_dealership` interact with the stored look, see [Factory look](./configuration.md#factory-look). The manifest also declares `qa_feature 'tests/*.feature'` for `kora_qa`.
+Related resources (not required): `kora_garages` and `kora_dealership` interact with the stored look, see [Factory look](./configuration.md#factory-look).
 
 ## Compatibility notes
 
