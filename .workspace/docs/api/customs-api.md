@@ -53,4 +53,4 @@ Client only. The export does not return whether the session actually opened; cal
 
 `open(shopId)` requires a shop id that exists in `Config.shops`. It notifies the player and does nothing else if a session or repair is already running, or if the player is not in the driver seat of a networked vehicle. Checkout still enforces the server-side distance, ownership and bucket rules, so calling it away from a shop opens the panel but purchases are refused.
 
-There are no server exports for other resources. (`fft_hooks_server.lua` registers `fftVersion` and `fftAction` only when FFT hooks are enabled, see [Development](../development.md).) The resource triggers no custom net events; the client and server talk through the callbacks listed in [Events and callbacks](../events.md).
+There are no server exports for other resources. (`server/fft_hooks_server.lua` registers `fftVersion` and `fftAction` only when FFT hooks are enabled, see [Development](../development.md).) The resource triggers no custom net events; the client and server talk through the callbacks listed in [Events and callbacks](../events.md).

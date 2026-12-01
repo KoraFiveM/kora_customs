@@ -211,7 +211,7 @@ end, { rateLimit = { max = 4, window = 10000 } })
 -- opens a ticket; repairFinish, once the progress bar has had time to run,
 -- checks it all again, charges, and lets the client fix the vehicle.
 local repairTickets, repairCooldowns = {}, {}
--- FFT seam (approved): lets fft_hooks_server.lua clear one repair cooldown.
+-- FFT seam (approved): lets server/fft_hooks_server.lua clear one repair cooldown.
 function Customs._fftResetRepair(key) repairCooldowns[key] = nil end
 
 local function repairSettings()
