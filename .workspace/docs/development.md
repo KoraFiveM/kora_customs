@@ -19,8 +19,8 @@ It runs `catalog.lua`, `camera.lua`, `hornconfig.lua`, `pauseconfig.lua`, `previ
 
 ## Layout
 
-`config.lua`, `shared/catalog.lua` (allow-list, pricing, diff, merge), `shared/camera.lua`, `shared/horn.lua`, `client/main.lua` (shop UI, preview, camera, targets, repair), `server/main.lua` (callbacks), `fft_hooks_server.lua`.
+`config.lua`, `shared/catalog.lua` (allow-list, pricing, diff, merge), `shared/camera.lua`, `shared/horn.lua`, `client/main.lua` (shop UI, preview, camera, targets, repair), `server/main.lua` (callbacks), `server/fft_hooks_server.lua`.
 
 ## FFT hooks
 
-`fft_hooks_server.lua` does nothing unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction`; `fftAction` accepts calls only from the `fft` resource for a player with an FFT session state, and supports the single action `resetRepairCooldown`, which clears that player's own repair cooldown through `Customs._fftResetRepair`.
+`server/fft_hooks_server.lua` does nothing unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction`; `fftAction` accepts calls only from the `fft` resource for a player with an FFT session state, and supports the single action `resetRepairCooldown`, which clears that player's own repair cooldown through `Customs._fftResetRepair`.

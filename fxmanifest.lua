@@ -32,10 +32,10 @@ server_scripts {
     '@kora_sql/init.lua',
     'server/main.lua',
     -- Optional FFT hooks: returns immediately unless fft_kora_hooks is true.
-    'fft_hooks_server.lua'
+    'server/fft_hooks_server.lua'
 }
 
 -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
 qa_feature '.workspace/qa/*.feature'
 
-server_script 'kora_versioncheck.lua'
+server_script 'server/kora_versioncheck.lua'

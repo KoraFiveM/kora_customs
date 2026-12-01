@@ -6,8 +6,8 @@
       "client/main.lua"
     ],
     "server": [
-      "fft_hooks_server.lua",
-      "kora_versioncheck.lua",
+      "server/fft_hooks_server.lua",
+      "server/kora_versioncheck.lua",
       "server/main.lua"
     ],
     "shared": [
