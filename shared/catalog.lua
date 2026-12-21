@@ -72,51 +72,77 @@ Customs.rules = rules
 
 local function integer(value, min, max)
     local number = tonumber(value)
-    if not number or number % 1 ~= 0 or number < min or number > max then return nil end
+    if not number or number % 1 ~= 0 or number < min or number > max then
+        return nil
+    end
     return number
 end
 
 local function rgb(value)
-    if type(value) ~= 'table' then return nil end
+    if type(value) ~= 'table' then
+        return nil
+    end
     local red = integer(value.r or value[1] or value['1'], 0, 255)
     local green = integer(value.g or value[2] or value['2'], 0, 255)
     local blue = integer(value.b or value[3] or value['3'], 0, 255)
-    if not red or not green or not blue then return nil end
+    if not red or not green or not blue then
+        return nil
+    end
     return { r = red, g = green, b = blue }
 end
 
 local function sanitizeValue(rule, value)
-    if rule.kind == 'integer' then return integer(value, rule.min, rule.max) end
+    if rule.kind == 'integer' then
+        return integer(value, rule.min, rule.max)
+    end
     if rule.kind == 'boolean' then
-        if type(value) ~= 'boolean' then return nil end
+        if type(value) ~= 'boolean' then
+            return nil
+        end
         return value
     end
-    if rule.kind == 'rgb' then return rgb(value) end
+    if rule.kind == 'rgb' then
+        return rgb(value)
+    end
     if rule.kind == 'color' then
-        if type(value) == 'table' then return rgb(value) end
+        if type(value) == 'table' then
+            return rgb(value)
+        end
         return integer(value, 0, 255)
     end
     if rule.kind == 'xenon' then
-        if type(value) == 'table' then return rgb(value) end
+        if type(value) == 'table' then
+            return rgb(value)
+        end
         return integer(value, -1, 12)
     end
     if rule.kind == 'booleanArray' then
-        if type(value) ~= 'table' then return nil end
+        if type(value) ~= 'table' then
+            return nil
+        end
         local out = {}
         for index = 1, rule.count do
-            if type(value[index]) ~= 'boolean' then return nil end
+            if type(value[index]) ~= 'boolean' then
+                return nil
+            end
             out[index] = value[index]
         end
         return out
     end
     if rule.kind == 'extras' then
-        if type(value) ~= 'table' then return nil end
+        if type(value) ~= 'table' then
+            return nil
+        end
         local out, count = {}, 0
         for key, enabled in pairs(value) do
             local id = integer(key, 0, 20)
-            if not id or type(enabled) ~= 'boolean' then return nil end
+            if not id or type(enabled) ~= 'boolean' then
+                return nil
+            end
             count = count + 1
-            if count > 21 then return nil end
+            if count > 21 then
+                return nil
+            end
             out[tostring(id)] = enabled
         end
         return next(out) and out or nil
@@ -127,26 +153,48 @@ end
 ---@return table|nil patch
 ---@return string|nil error
 function Customs.sanitizePatch(patch)
-    if type(patch) ~= 'table' then return nil, Kora.lang('error.invalid_customisation') end
+    if type(patch) ~= 'table' then
+        return nil, Kora.lang('error.invalid_customisation')
+    end
     local out, count = {}, 0
     for field, value in pairs(patch) do
         count = count + 1
-        if count > 64 or type(field) ~= 'string' then return nil, Kora.lang('error.invalid_customisation') end
+        if count > 64 or type(field) ~= 'string' then
+            return nil, Kora.lang('error.invalid_customisation')
+        end
         local rule = rules[field]
-        if not rule then return nil, Kora.lang('error.unsupported_customisation', field) end
+        if not rule then
+            return nil, Kora.lang('error.unsupported_customisation', field)
+        end
         local sanitized = sanitizeValue(rule, value)
-        if sanitized == nil then return nil, Kora.lang('error.invalid_value', field) end
+        if sanitized == nil then
+            return nil, Kora.lang('error.invalid_value', field)
+        end
         out[field] = sanitized
     end
-    if next(out) == nil then return nil, Kora.lang('error.no_changes') end
+    if next(out) == nil then
+        return nil, Kora.lang('error.no_changes')
+    end
     return out
 end
 
 function Customs.equal(left, right)
-    if type(left) ~= type(right) then return false end
-    if type(left) ~= 'table' then return left == right end
-    for key, value in pairs(left) do if not Customs.equal(value, right[key]) then return false end end
-    for key in pairs(right) do if left[key] == nil then return false end end
+    if type(left) ~= type(right) then
+        return false
+    end
+    if type(left) ~= 'table' then
+        return left == right
+    end
+    for key, value in pairs(left) do
+        if not Customs.equal(value, right[key]) then
+            return false
+        end
+    end
+    for key in pairs(right) do
+        if left[key] == nil then
+            return false
+        end
+    end
     return true
 end
 
@@ -160,10 +208,16 @@ function Customs.changedPatch(patch, existing)
             local extras, current = {}, type(existing.extras) == 'table' and existing.extras or {}
             for id, enabled in pairs(value) do
                 local old = current[id]
-                if old == nil then old = current[tonumber(id)] end
-                if old ~= enabled then extras[id] = enabled end
+                if old == nil then
+                    old = current[tonumber(id)]
+                end
+                if old ~= enabled then
+                    extras[id] = enabled
+                end
             end
-            if next(extras) then changed.extras = extras end
+            if next(extras) then
+                changed.extras = extras
+            end
         elseif not Customs.equal(value, existing[field]) then
             changed[field] = value
         end
@@ -174,7 +228,9 @@ end
 local function configuredPrice(key, fallback)
     local prices = type(Config.prices) == 'table' and Config.prices or {}
     local amount = tonumber(prices[key])
-    if amount == nil and fallback then amount = tonumber(prices[fallback]) end
+    if amount == nil and fallback then
+        amount = tonumber(prices[fallback])
+    end
     return math.max(0, math.floor(amount or 0))
 end
 
@@ -185,7 +241,9 @@ end
 ---@return integer
 function Customs.unitPrice(field, value)
     local rule = rules[field]
-    if not rule then return 0 end
+    if not rule then
+        return 0
+    end
     if rule.custom and type(value) == 'table' then
         return configuredPrice(rule.custom, 'customPaint')
     end
@@ -200,7 +258,9 @@ function Customs.price(patch)
         local amount = Customs.unitPrice(field, value)
         if field == 'extras' then
             local count = 0
-            for _ in pairs(value) do count = count + 1 end
+            for _ in pairs(value) do
+                count = count + 1
+            end
             total = total + amount * count
         else
             total = total + amount
@@ -217,16 +277,22 @@ end
 function Customs.unpriced(patch)
     local free = {}
     for field, value in pairs(patch) do
-        if Customs.price({ [field] = value }) <= 0 then free[#free + 1] = field end
+        if Customs.price({ [field] = value }) <= 0 then
+            free[#free + 1] = field
+        end
     end
     table.sort(free)
     return free
 end
 
 local function clone(value)
-    if type(value) ~= 'table' then return value end
+    if type(value) ~= 'table' then
+        return value
+    end
     local copy = {}
-    for key, child in pairs(value) do copy[key] = clone(child) end
+    for key, child in pairs(value) do
+        copy[key] = clone(child)
+    end
     return copy
 end
 
@@ -238,7 +304,9 @@ function Customs.merge(existing, patch)
     for field, value in pairs(patch) do
         if field == 'extras' then
             merged.extras = clone(type(merged.extras) == 'table' and merged.extras or {})
-            for id, enabled in pairs(value) do merged.extras[tostring(id)] = enabled end
+            for id, enabled in pairs(value) do
+                merged.extras[tostring(id)] = enabled
+            end
         else
             merged[field] = clone(value)
         end
@@ -254,13 +322,17 @@ end
 ---@param properties any
 ---@return table|nil look
 function Customs.lookOf(properties)
-    if type(properties) ~= 'table' then return nil end
+    if type(properties) ~= 'table' then
+        return nil
+    end
     local look = {}
     for field, rule in pairs(rules) do
         local value = properties[field]
         if value ~= nil then
             local sanitized = sanitizeValue(rule, value)
-            if sanitized ~= nil then look[field] = sanitized end
+            if sanitized ~= nil then
+                look[field] = sanitized
+            end
         end
     end
     return next(look) and look or nil
@@ -270,9 +342,13 @@ end
 ---@param stored any
 ---@return boolean
 function Customs.hasLook(stored)
-    if type(stored) ~= 'table' then return false end
+    if type(stored) ~= 'table' then
+        return false
+    end
     for field in pairs(rules) do
-        if stored[field] ~= nil then return true end
+        if stored[field] ~= nil then
+            return true
+        end
     end
     return false
 end
@@ -285,7 +361,9 @@ function Customs.missingLook(stored, look)
     stored = type(stored) == 'table' and stored or {}
     local missing = {}
     for field, value in pairs(look) do
-        if stored[field] == nil then missing[field] = value end
+        if stored[field] == nil then
+            missing[field] = value
+        end
     end
     return missing
 end
@@ -311,7 +389,9 @@ end
 ---@return table patch
 function Customs.previewDrift(current, wanted, fields)
     local patch = {}
-    if type(current) ~= 'table' or type(wanted) ~= 'table' or type(fields) ~= 'table' then return patch end
+    if type(current) ~= 'table' or type(wanted) ~= 'table' or type(fields) ~= 'table' then
+        return patch
+    end
     for field in pairs(fields) do
         if wanted[field] ~= nil and not Customs.showsValue(field, current[field], wanted[field]) then
             patch[field] = clone(wanted[field])
@@ -328,11 +408,15 @@ end
 ---@param shown table
 ---@return table|nil entry nil when nothing was previewed
 function Customs.rememberUnpaid(entry, original, shown)
-    if type(original) ~= 'table' or type(shown) ~= 'table' then return entry end
+    if type(original) ~= 'table' or type(shown) ~= 'table' then
+        return entry
+    end
     for field, value in pairs(shown) do
         if original[field] ~= nil then
             entry = entry or { original = {}, preview = {} }
-            if entry.original[field] == nil then entry.original[field] = clone(original[field]) end
+            if entry.original[field] == nil then
+                entry.original[field] = clone(original[field])
+            end
             entry.preview[field] = clone(value)
         end
     end
@@ -347,11 +431,16 @@ end
 ---@return table patch
 function Customs.stuckPreviews(current, entry)
     local patch = {}
-    if type(current) ~= 'table' or type(entry) ~= 'table' then return patch end
+    if type(current) ~= 'table' or type(entry) ~= 'table' then
+        return patch
+    end
     for field, preview in pairs(entry.preview or {}) do
         local original = entry.original and entry.original[field]
-        if original ~= nil and Customs.equal(current[field], preview)
-            and not Customs.showsValue(field, current[field], original) then
+        if
+            original ~= nil
+            and Customs.equal(current[field], preview)
+            and not Customs.showsValue(field, current[field], original)
+        then
             patch[field] = clone(original)
         end
     end
@@ -366,9 +455,13 @@ end
 ---@return integer
 function Customs.mechanicsOnDuty(jobs, count)
     local total = 0
-    if type(jobs) ~= 'table' then return total end
+    if type(jobs) ~= 'table' then
+        return total
+    end
     for _, job in ipairs(jobs) do
-        if type(job) == 'string' then total = total + math.max(0, math.floor(tonumber(count(job)) or 0)) end
+        if type(job) == 'string' then
+            total = total + math.max(0, math.floor(tonumber(count(job)) or 0))
+        end
     end
     return total
 end
@@ -379,6 +472,8 @@ end
 ---@param allow boolean|nil Config.targetAllowInVehicle; only an explicit false turns it off
 ---@return table|nil
 function Customs.allowInVehicle(option, allow)
-    if type(option) == 'table' and allow ~= false then option.allowInVehicle = true end
+    if type(option) == 'table' and allow ~= false then
+        option.allowInVehicle = true
+    end
     return option
 end
